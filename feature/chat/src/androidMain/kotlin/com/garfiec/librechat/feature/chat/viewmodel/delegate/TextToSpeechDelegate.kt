@@ -63,19 +63,23 @@ class TextToSpeechDelegate(
     }
 
     fun readAloud(messageId: String) {
-        // If already reading this message, stop
-        if (handle.state.currentlyReadingMessageId == messageId) {
+        readText(messageId, getMessageText(messageId))
+    }
+
+    fun readVoiceSummary(messageId: String, summaryText: String) {
+        readText(voiceSummaryPlaybackId(messageId), summaryText)
+    }
+
+    private fun readText(playbackId: String, text: String) {
+        if (handle.state.currentlyReadingMessageId == playbackId) {
             stopReading()
             return
         }
 
-        // Stop any current playback first
         stopReading()
-
-        val text = getMessageText(messageId)
         if (text.isBlank()) return
 
-        handle.update { voice = voice.copy(currentlyReadingMessageId = messageId) }
+        handle.update { voice = voice.copy(currentlyReadingMessageId = playbackId) }
 
         handle.scope.launch {
             val source = settingsDataStore.ttsSource.first()
@@ -85,7 +89,7 @@ class TextToSpeechDelegate(
                 val rate = settingsDataStore.ttsSpeechRate.first()
                 val pitch = settingsDataStore.ttsPitch.first()
                 val voiceName = settingsDataStore.ttsVoiceName.first()
-                readAloudViaDevice(messageId, text, rate, pitch, voiceName)
+                readAloudViaDevice(playbackId, text, rate, pitch, voiceName)
             }
         }
     }
@@ -189,7 +193,7 @@ class TextToSpeechDelegate(
      * Uses a synthetic message ID ("auto_read") because the real message ID
      * may not be available yet (Room observer hasn't emitted the final message).
      */
-    fun maybeAutoReadResponse(responseText: String) {
+    fun maybeAutoReadResponse(responseText: String, voiceSummaryText: String?) {
         // Don't auto-read if the user has already started typing
         if (handle.state.inputText.isNotBlank()) return
 
@@ -197,17 +201,19 @@ class TextToSpeechDelegate(
             val autoRead = settingsDataStore.autoReadEnabled.first()
             if (!autoRead) return@launch
 
+            val text = voiceSummaryText?.takeIf { it.isNotBlank() } ?: responseText
+
             val syntheticId = "auto_read_${System.currentTimeMillis()}"
             handle.update { voice = voice.copy(currentlyReadingMessageId = syntheticId) }
 
             val source = settingsDataStore.ttsSource.first()
             if (source == "server") {
-                readAloudViaServer(responseText)
+                readAloudViaServer(text)
             } else {
                 val rate = settingsDataStore.ttsSpeechRate.first()
                 val pitch = settingsDataStore.ttsPitch.first()
                 val voiceName = settingsDataStore.ttsVoiceName.first()
-                readAloudViaDevice(syntheticId, responseText, rate, pitch, voiceName)
+                readAloudViaDevice(syntheticId, text, rate, pitch, voiceName)
             }
         }
     }

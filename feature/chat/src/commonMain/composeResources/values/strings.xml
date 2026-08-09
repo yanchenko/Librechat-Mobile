@@ -68,6 +68,9 @@
     <string name="cd_regenerate_response">Regenerate response</string>
     <string name="cd_stop_reading">Stop reading</string>
     <string name="cd_read_aloud">Read aloud</string>
+    <string name="cd_stop_voice_summary">Stop voice summary</string>
+    <string name="cd_read_voice_summary">Read voice summary</string>
+    <string name="cd_voice_summary_unavailable">Voice summary unavailable</string>
     <string name="cd_fork_conversation">Fork conversation from here</string>
     <string name="cd_previous_response">Previous response</string>
     <string name="cd_next_response">Next response</string>

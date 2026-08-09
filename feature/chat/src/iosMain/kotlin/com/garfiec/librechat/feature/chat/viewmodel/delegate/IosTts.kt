@@ -52,17 +52,23 @@ class IosTts(
     }
 
     override fun readAloud(messageId: String) {
-        if (handle.state.currentlyReadingMessageId == messageId) {
+        readText(messageId, getMessageText(messageId))
+    }
+
+    override fun readVoiceSummary(messageId: String, summaryText: String) {
+        readText(voiceSummaryPlaybackId(messageId), summaryText)
+    }
+
+    private fun readText(playbackId: String, text: String) {
+        if (handle.state.currentlyReadingMessageId == playbackId) {
             stopReading()
             return
         }
 
         stopReading()
-
-        val text = getMessageText(messageId)
         if (text.isBlank()) return
 
-        handle.update { voice = voice.copy(currentlyReadingMessageId = messageId) }
+        handle.update { voice = voice.copy(currentlyReadingMessageId = playbackId) }
 
         handle.scope.launch {
             val source = settingsDataStore.ttsSource.first()
@@ -113,23 +119,25 @@ class IosTts(
         handle.update { voice = voice.copy(currentlyReadingMessageId = null) }
     }
 
-    override fun maybeAutoReadResponse(responseText: String) {
+    override fun maybeAutoReadResponse(responseText: String, voiceSummaryText: String?) {
         if (handle.state.inputText.isNotBlank()) return
 
         handle.scope.launch {
             val autoRead = settingsDataStore.autoReadEnabled.first()
             if (!autoRead) return@launch
 
+            val text = voiceSummaryText?.takeIf { it.isNotBlank() } ?: responseText
+
             val syntheticId = "auto_read_${NSDate().timeIntervalSince1970().toLong()}"
             handle.update { voice = voice.copy(currentlyReadingMessageId = syntheticId) }
 
             val source = settingsDataStore.ttsSource.first()
             if (source == "server") {
-                readAloudViaServer(responseText)
+                readAloudViaServer(text)
             } else {
                 val rate = settingsDataStore.ttsSpeechRate.first()
                 val pitch = settingsDataStore.ttsPitch.first()
-                readAloudViaDevice(responseText, rate, pitch)
+                readAloudViaDevice(text, rate, pitch)
             }
         }
     }

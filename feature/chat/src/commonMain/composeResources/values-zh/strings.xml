@@ -58,6 +58,9 @@
     <string name="cd_regenerate_response">重新生成回复</string>
     <string name="cd_stop_reading">停止朗读</string>
     <string name="cd_read_aloud">朗读</string>
+    <string name="cd_stop_voice_summary">停止语音摘要</string>
+    <string name="cd_read_voice_summary">朗读语音摘要</string>
+    <string name="cd_voice_summary_unavailable">语音摘要不可用</string>
     <string name="cd_fork_conversation">从此处分叉对话</string>
     <string name="cd_previous_response">上一条回复</string>
     <string name="cd_next_response">下一条回复</string>

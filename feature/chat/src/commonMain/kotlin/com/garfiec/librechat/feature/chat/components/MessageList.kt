@@ -89,6 +89,7 @@ fun MessageList(
     justSettledMessageId: String? = null,
     onContinue: (messageId: String) -> Unit = {},
     onReadAloud: (messageId: String) -> Unit = {},
+    onReadVoiceSummary: ((messageId: String) -> Unit)? = null,
     onFork: (messageId: String) -> Unit = {},
     currentlyReadingMessageId: String? = null,
     editingMessageId: String? = null,
@@ -463,6 +464,12 @@ fun MessageList(
                     LocalSearchFocusNonce provides if (isCurrent) searchFocusRequest?.requestId ?: 0L else 0L,
                     LocalSuppressGroupAutoCollapse provides (node.message.messageId == justSettledMessageId),
                     LocalFeedbackEnabled provides !isStreaming,
+                    LocalVoiceSummaryActions provides onReadVoiceSummary?.let {
+                        VoiceSummaryActionState(
+                            onRead = it,
+                            currentlyReadingMessageId = currentlyReadingMessageId,
+                        )
+                    },
                 ) {
                 MessageBubble(
                     message = node.message,

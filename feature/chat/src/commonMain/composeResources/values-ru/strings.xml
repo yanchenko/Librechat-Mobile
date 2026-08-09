@@ -58,6 +58,9 @@
     <string name="cd_regenerate_response">Сгенерировать ответ заново</string>
     <string name="cd_stop_reading">Остановить озвучивание</string>
     <string name="cd_read_aloud">Озвучить</string>
+    <string name="cd_stop_voice_summary">Остановить голосовую сводку</string>
+    <string name="cd_read_voice_summary">Озвучить краткую сводку</string>
+    <string name="cd_voice_summary_unavailable">Голосовая сводка недоступна</string>
     <string name="cd_fork_conversation">Ответвить беседу отсюда</string>
     <string name="cd_previous_response">Предыдущий ответ</string>
     <string name="cd_next_response">Следующий ответ</string>

@@ -58,6 +58,9 @@
     <string name="cd_regenerate_response">応答を再生成</string>
     <string name="cd_stop_reading">読み上げを停止</string>
     <string name="cd_read_aloud">読み上げ</string>
+    <string name="cd_stop_voice_summary">音声要約を停止</string>
+    <string name="cd_read_voice_summary">音声要約を読み上げ</string>
+    <string name="cd_voice_summary_unavailable">音声要約は利用できません</string>
     <string name="cd_fork_conversation">ここから会話をフォーク</string>
     <string name="cd_previous_response">前の応答</string>
     <string name="cd_next_response">次の応答</string>

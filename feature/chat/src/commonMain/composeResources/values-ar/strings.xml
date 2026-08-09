@@ -58,6 +58,9 @@
     <string name="cd_regenerate_response">إعادة إنشاء الرد</string>
     <string name="cd_stop_reading">إيقاف القراءة</string>
     <string name="cd_read_aloud">قراءة بصوت عالٍ</string>
+    <string name="cd_stop_voice_summary">إيقاف الملخص الصوتي</string>
+    <string name="cd_read_voice_summary">قراءة الملخص الصوتي</string>
+    <string name="cd_voice_summary_unavailable">الملخص الصوتي غير متاح</string>
     <string name="cd_fork_conversation">تفريع المحادثة من هنا</string>
     <string name="cd_previous_response">الرد السابق</string>
     <string name="cd_next_response">الرد التالي</string>

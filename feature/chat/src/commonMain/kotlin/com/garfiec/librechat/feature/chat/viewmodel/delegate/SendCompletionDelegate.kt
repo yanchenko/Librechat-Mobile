@@ -10,6 +10,7 @@ import com.garfiec.librechat.core.data.repository.MessageRepository
 import com.garfiec.librechat.core.logging.Diag
 import com.garfiec.librechat.core.model.Message
 import com.garfiec.librechat.core.model.StreamEvent
+import com.garfiec.librechat.core.model.voiceSummary
 import com.garfiec.librechat.feature.chat.util.NEW_CHAT_DRAFT_KEY
 import com.garfiec.librechat.feature.chat.util.resolvedResponseMessage
 import com.garfiec.librechat.feature.chat.viewmodel.NewChatSelectionHandoff
@@ -214,8 +215,12 @@ class SendCompletionDelegate(
                 }
             }
         }
-        if (shouldAutoRead && completedResponseText.isNotBlank()) {
-            tts.maybeAutoReadResponse(completedResponseText)
+        val voiceSummaryText = event.resolvedResponseMessage()?.voiceSummary?.text
+        if (shouldAutoRead && (completedResponseText.isNotBlank() || !voiceSummaryText.isNullOrBlank())) {
+            tts.maybeAutoReadResponse(
+                responseText = completedResponseText,
+                voiceSummaryText = voiceSummaryText,
+            )
         }
     }
 

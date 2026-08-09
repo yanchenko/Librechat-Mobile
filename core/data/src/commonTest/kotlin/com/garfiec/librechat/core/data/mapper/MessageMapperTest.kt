@@ -3,6 +3,9 @@ package com.garfiec.librechat.core.data.mapper
 import com.garfiec.librechat.core.model.ContentType
 import com.garfiec.librechat.core.model.Message
 import com.garfiec.librechat.core.model.content.MessageContentPart
+import com.garfiec.librechat.core.model.voiceSummary
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -57,5 +60,33 @@ class MessageMapperTest {
         assertEquals(0, parts?.get(0)?.groupId)
         assertEquals("agent_a____1", parts?.get(1)?.agentId)
         assertEquals(1, parts?.get(1)?.groupId)
+    }
+
+    @Test
+    fun voiceSummary_roundTripsInsideMetadataColumn() {
+        val message = Message(
+            messageId = "assistant-1",
+            conversationId = "conversation-1",
+            metadata = JsonObject(
+                mapOf(
+                    "existing" to JsonPrimitive("preserved"),
+                    "switchboard" to JsonObject(
+                        mapOf(
+                            "voiceSummary" to JsonObject(
+                                mapOf(
+                                    "version" to JsonPrimitive(1),
+                                    "text" to JsonPrimitive("Short spoken summary."),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        )
+
+        val restored = message.toEntity().toModel()
+
+        assertEquals("Short spoken summary.", restored.voiceSummary?.text)
+        assertEquals(JsonPrimitive("preserved"), restored.metadata?.get("existing"))
     }
 }

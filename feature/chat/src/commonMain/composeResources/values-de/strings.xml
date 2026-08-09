@@ -58,6 +58,9 @@
     <string name="cd_regenerate_response">Antwort neu generieren</string>
     <string name="cd_stop_reading">Vorlesen stoppen</string>
     <string name="cd_read_aloud">Vorlesen</string>
+    <string name="cd_stop_voice_summary">Sprachzusammenfassung stoppen</string>
+    <string name="cd_read_voice_summary">Sprachzusammenfassung vorlesen</string>
+    <string name="cd_voice_summary_unavailable">Sprachzusammenfassung nicht verfügbar</string>
     <string name="cd_fork_conversation">Unterhaltung ab hier verzweigen</string>
     <string name="cd_previous_response">Vorherige Antwort</string>
     <string name="cd_next_response">Nächste Antwort</string>

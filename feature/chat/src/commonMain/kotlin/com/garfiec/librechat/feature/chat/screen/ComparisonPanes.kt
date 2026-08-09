@@ -130,6 +130,7 @@ internal fun ComparisonPanes(
             onFeedback = viewModel::submitFeedback,
             onContinue = { viewModel.continueGeneration() },
             onReadAloud = viewModel::readAloud,
+            onReadVoiceSummary = viewModel::readVoiceSummary,
             onFork = viewModel::showForkOptions,
             currentlyReadingMessageId = uiState.currentlyReadingMessageId,
             editingMessageId = uiState.editingMessageId,

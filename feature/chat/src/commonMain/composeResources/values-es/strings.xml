@@ -58,6 +58,9 @@
     <string name="cd_regenerate_response">Regenerar respuesta</string>
     <string name="cd_stop_reading">Detener lectura</string>
     <string name="cd_read_aloud">Leer en voz alta</string>
+    <string name="cd_stop_voice_summary">Detener resumen de voz</string>
+    <string name="cd_read_voice_summary">Leer resumen de voz</string>
+    <string name="cd_voice_summary_unavailable">Resumen de voz no disponible</string>
     <string name="cd_fork_conversation">Bifurcar conversación desde aquí</string>
     <string name="cd_previous_response">Respuesta anterior</string>
     <string name="cd_next_response">Respuesta siguiente</string>

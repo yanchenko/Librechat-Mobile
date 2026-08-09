@@ -28,7 +28,7 @@ A third-party native mobile client for [LibreChat](https://www.librechat.ai/) (A
 - **Model Selection** — Searchable bottom sheet grouped by endpoint, model comparison mode
 - **Agents** — Marketplace with search and categories, MCP server configuration
 - **Conversations** — Paginated list with date grouping, tags, search, rename, archive, delete, share, fork, duplicate, export/import
-- **Voice** — On-device live dictation (Android & iOS) with cloud fallback, plus text-to-speech playback
+- **Voice** — On-device live dictation (Android & iOS) with cloud fallback, full-response text-to-speech, and optional server-authored [short voice summaries](docs/VOICE_SUMMARY.md)
 - **Mobile & Tablet** — Single adaptive UI: single-pane on phones, dual-pane layout (600dp+) with a persistent sidebar on tablets and foldables, with native predictive-back gestures
 - **Settings** — In-app language switching, account management, data controls
 - **Accessibility** — Semantic headings, content descriptions, 48dp touch targets, live regions
@@ -118,6 +118,7 @@ Without this setting, the server's violation system may accumulate ban points ag
 
 - **Registration** — The app respects your server's registration settings. If registration is disabled server-side, only the login form is shown.
 - **Self-signed TLS certificates** — Both platforms enforce certificate requirements stricter than browsers, and Android additionally does not trust user-installed CAs by default. See [FAQ.md](FAQ.md#can-i-use-a-self-signed-tls-certificate) for details and workarounds.
+- **Voice summaries** — Standard LibreChat remains fully compatible but does not provide short TTS summaries. To enable the separate summary action, follow the versioned [server integration contract](docs/VOICE_SUMMARY.md).
 
 ## Requirements
 

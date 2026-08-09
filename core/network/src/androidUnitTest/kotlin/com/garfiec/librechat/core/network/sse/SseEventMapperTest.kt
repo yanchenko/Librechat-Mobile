@@ -1,6 +1,7 @@
 package com.garfiec.librechat.core.network.sse
 
 import com.garfiec.librechat.core.model.StreamEvent
+import com.garfiec.librechat.core.model.voiceSummary
 import com.google.common.truth.Truth.assertThat
 import kotlinx.serialization.json.Json
 import org.junit.Before
@@ -241,6 +242,37 @@ class SseEventMapperTest {
         assertThat(final.requestMessage?.text).isEqualTo("Hello")
         assertThat(final.responseMessage?.text).isEqualTo("Hi there")
         assertThat(final.hasParseErrors).isFalse()
+    }
+
+    @Test
+    fun `maps voice summary metadata from final response message`() {
+        val event = SseEvent(
+            event = "",
+            data = """
+                {
+                  "final": true,
+                  "responseMessage": {
+                    "messageId": "m2",
+                    "conversationId": "c1",
+                    "text": "Complete answer",
+                    "isCreatedByUser": false,
+                    "metadata": {
+                      "switchboard": {
+                        "voiceSummary": {
+                          "version": 1,
+                          "text": "Short spoken answer"
+                        }
+                      }
+                    }
+                  }
+                }
+            """.trimIndent(),
+        )
+
+        val final = mapper.map(event) as StreamEvent.Final
+
+        assertThat(final.responseMessage?.voiceSummary?.text).isEqualTo("Short spoken answer")
+        assertThat(final.responseMessage?.text).isEqualTo("Complete answer")
     }
 
     @Test

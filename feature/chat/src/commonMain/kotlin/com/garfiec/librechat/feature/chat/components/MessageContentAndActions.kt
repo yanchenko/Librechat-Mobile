@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
@@ -48,6 +49,7 @@ import com.garfiec.librechat.core.model.ContentType
 import com.garfiec.librechat.core.model.FeedbackRating
 import com.garfiec.librechat.core.model.Message
 import com.garfiec.librechat.core.model.MinimalFeedback
+import com.garfiec.librechat.core.model.voiceSummary
 import com.garfiec.librechat.core.ui.theme.isSurfaceDark
 import com.garfiec.librechat.feature.chat.resources.*
 import com.garfiec.librechat.feature.chat.resources.Res
@@ -56,6 +58,7 @@ import com.garfiec.librechat.feature.chat.util.IndexedContentPart
 import com.garfiec.librechat.feature.chat.util.activityLabelText
 import com.garfiec.librechat.feature.chat.util.groupContentParts
 import com.garfiec.librechat.feature.chat.util.steerText
+import com.garfiec.librechat.feature.chat.viewmodel.delegate.voiceSummaryPlaybackId
 import org.jetbrains.compose.resources.stringResource
 
 /** Material 3's disabled content alpha. */
@@ -72,6 +75,14 @@ private const val DISABLED_ALPHA = 0.38f
  */
 internal val LocalFeedbackEnabled = compositionLocalOf { true }
 
+internal data class VoiceSummaryActionState(
+    val onRead: (messageId: String) -> Unit,
+    val currentlyReadingMessageId: String?,
+)
+
+/** Shared by [MessageList] so both platform bubbles expose the same summary action. */
+internal val LocalVoiceSummaryActions = compositionLocalOf<VoiceSummaryActionState?> { null }
+
 /**
  * Shared action buttons row for message bubbles (copy, edit, regenerate, feedback, read aloud, fork).
  * Used by both Android and iOS MessageBubble implementations.
@@ -87,6 +98,8 @@ internal fun ActionButtons(
     onRegenerate: (() -> Unit)?,
     onReadAloud: (() -> Unit)?,
     isReading: Boolean,
+    onReadVoiceSummary: (() -> Unit)?,
+    isReadingVoiceSummary: Boolean,
     onFork: (() -> Unit)?,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -190,6 +203,32 @@ internal fun ActionButtons(
             }
         }
 
+        if (!isUser) {
+            val isAvailable = onReadVoiceSummary != null
+            IconButton(
+                onClick = { onReadVoiceSummary?.invoke() },
+                enabled = isAvailable,
+                modifier = Modifier
+                    .size(40.dp)
+                    .testTag("voice_summary_action"),
+            ) {
+                Icon(
+                    imageVector = if (isReadingVoiceSummary) Icons.Default.Stop else Icons.Default.RecordVoiceOver,
+                    contentDescription = when {
+                        isReadingVoiceSummary -> stringResource(Res.string.cd_stop_voice_summary)
+                        isAvailable -> stringResource(Res.string.cd_read_voice_summary)
+                        else -> stringResource(Res.string.cd_voice_summary_unavailable)
+                    },
+                    modifier = Modifier.size(18.dp),
+                    tint = when {
+                        isReadingVoiceSummary -> MaterialTheme.colorScheme.primary
+                        isAvailable -> MaterialTheme.colorScheme.onSurfaceVariant
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = DISABLED_ALPHA)
+                    },
+                )
+            }
+        }
+
         if (onFork != null) {
             IconButton(onClick = onFork, modifier = Modifier.size(40.dp)) {
                 Icon(
@@ -244,6 +283,16 @@ internal fun MessageContentAndActions(
     userName: String?,
     userAvatarUrl: String?,
 ) {
+    val voiceSummaryActions = LocalVoiceSummaryActions.current
+    val hasVoiceSummary = !isUser && message.voiceSummary != null
+    val onReadVoiceSummary = if (hasVoiceSummary && voiceSummaryActions != null) {
+        { voiceSummaryActions.onRead(message.messageId) }
+    } else {
+        null
+    }
+    val isReadingVoiceSummary = voiceSummaryActions?.currentlyReadingMessageId ==
+        voiceSummaryPlaybackId(message.messageId)
+
     // The picker is hosted here — one site for both layouts on both platforms — rather than in
     // ActionButtons, whose action row auto-hides on a timer and would take an open sheet with it.
     // Saveable, like the tag and comment inside the sheet: a plain `remember` here destroys the
@@ -499,6 +548,8 @@ internal fun MessageContentAndActions(
                         onRegenerate = onRegenerate,
                         onReadAloud = onReadAloud,
                         isReading = isReading,
+                        onReadVoiceSummary = onReadVoiceSummary,
+                        isReadingVoiceSummary = isReadingVoiceSummary,
                         onFork = onFork,
                     )
                 }

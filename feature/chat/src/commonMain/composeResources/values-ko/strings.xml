@@ -58,6 +58,9 @@
     <string name="cd_regenerate_response">응답 다시 생성</string>
     <string name="cd_stop_reading">읽기 중지</string>
     <string name="cd_read_aloud">소리 내어 읽기</string>
+    <string name="cd_stop_voice_summary">음성 요약 중지</string>
+    <string name="cd_read_voice_summary">음성 요약 읽기</string>
+    <string name="cd_voice_summary_unavailable">음성 요약을 사용할 수 없음</string>
     <string name="cd_fork_conversation">여기서 대화 분기</string>
     <string name="cd_previous_response">이전 응답</string>
     <string name="cd_next_response">다음 응답</string>

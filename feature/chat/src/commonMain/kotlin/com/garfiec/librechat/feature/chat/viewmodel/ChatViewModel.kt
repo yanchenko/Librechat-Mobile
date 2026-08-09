@@ -40,6 +40,7 @@ import com.garfiec.librechat.core.model.FileReference
 import com.garfiec.librechat.core.model.Message
 import com.garfiec.librechat.core.model.MinimalFeedback
 import com.garfiec.librechat.core.model.Preset
+import com.garfiec.librechat.core.model.voiceSummary
 import com.garfiec.librechat.core.model.config.InterfaceConfig
 import com.garfiec.librechat.core.model.error.UserKeyError
 import com.garfiec.librechat.core.model.media.resolveFileReferenceUrl
@@ -1896,6 +1897,12 @@ class ChatViewModel(
 
     // TTS
     fun readAloud(messageId: String) = ttsDelegate.readAloud(messageId)
+    fun readVoiceSummary(messageId: String) {
+        val summary = _uiState.value.messages.firstOrNull { it.messageId == messageId }
+            ?.voiceSummary
+            ?: return
+        ttsDelegate.readVoiceSummary(messageId, summary.text)
+    }
     fun stopReading() = ttsDelegate.stopReading()
 
     // Voice input
